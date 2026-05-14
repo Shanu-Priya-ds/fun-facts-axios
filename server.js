@@ -13,8 +13,10 @@ app.get("/test", () => {
 
 app.get("/api/fun-fact", async (req,res) => {
     try {
-        const response = await apiClient.get("/facts/random");
-        const modifiedResponse = {
+
+       const value = req.query.language;
+       const response = await apiClient.get(`/facts/random?language=${value}`);
+       const modifiedResponse = {
             "fact" : response.data.text
         }
         res.json(modifiedResponse);
